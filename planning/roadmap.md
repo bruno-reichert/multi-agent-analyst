@@ -28,14 +28,14 @@
 ## 📍 Phase 2: Core Tools & State Modeling
 *Goal: Build the deterministic primitives (safe math + pruned search) and define the central TypedDict.*
 
-- [ ] **2.1. Central State Definition (`src/state.py`)**
+- [X] **2.1. Central State Definition (`src/state.py`)**
   - Implement `AnalystState` with strict typing (`topic`, `search_query`, `math_task`, `research_snippets`, `math_result`, `draft_memo`, `critique`, `revision_count`, `final_memo`).
-- [ ] **2.2. Tavily Pruning Tool (`src/tools/search.py`)**
+- [X] **2.2. Tavily Pruning Tool (`src/tools/search.py`)**
   - Implement `run_pruned_search(query: str) -> List[str]`.
   - Enforce Rule #5: Cap `max_results=2` and hard slice each snippet `content[:350]`.
-- [ ] **2.3. Safe Quant Tool (`src/tools/calculator.py`)**
+- [X] **2.3. Safe Quant Tool (`src/tools/calculator.py`)**
   - Implement a deterministic, sandboxed arithmetic evaluator (using Python's `math` / AST parsing or simple evaluation) for calculating percentages, variances, and growth rates without LLM hallucinations.
-- [ ] **2.4. Sanity Check**
+- [X] **2.4. Sanity Check**
   - Run unit tests verifying Tavily returns truncated strings and the calculator evaluates `"((105 - 80) / 80) * 100"` to `31.25%` accurately without external LLM calls.
 
 ---
