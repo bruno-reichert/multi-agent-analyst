@@ -15,7 +15,7 @@ MAX_SNIPPET_LENGTH = 350        # Rule #5: Slice snippets to max 350 chars
 MAX_REVISIONS = 1               # Hard loop ceiling: max 1 retry to kill infinite loops
 
 # Model Slugs verified live
-STRATEGIST_MODEL_NAME = "gemini-3.5-flash"
+STRATEGIST_MODEL_NAME = "gemini-3.5-flash-lite"
 GRADER_MODEL_NAME = "openai/gpt-oss-20b"
 
 

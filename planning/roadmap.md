@@ -43,16 +43,16 @@
 ## 📍 Phase 3: Node Implementation & Model Sharding
 *Goal: Build the three distinct agent nodes with specialized prompts and model routing.*
 
-- [ ] **3.1. Node 1: The Strategist (`src/nodes/strategist.py`)**
+- [X] **3.1. Node 1: The Strategist (`src/nodes/strategist.py`)**
   - Engine: Google Gemini (`gemini-2.5-flash` or `gemini-1.5-flash`).
   - Logic: Ingests `topic` (and optional `critique`). Outputs 1 targeted search query and 1 required math computation. On revision/completion, synthesizes the final memo.
-- [ ] **3.2. Node 2: Researcher & Quant Node (`src/nodes/researcher.py`)**
+- [X] **3.2. Node 2: Researcher & Quant Node (`src/nodes/researcher.py`)**
   - Engine: Deterministic Python execution + Groq draft synthesis.
   - Logic: Calls `run_pruned_search()`, executes `calculator`, and formats raw facts into a clean structured draft.
-- [ ] **3.3. Node 3: Grader & Editor (`src/nodes/grader.py`)**
+- [X] **3.3. Node 3: Grader & Editor (`src/nodes/grader.py`)**
   - Engine: Groq (`openai/gpt-oss-20b` or `qwen/qwen3.8-27b`).
   - Logic: Compares `draft_memo` against `research_snippets` and `math_result`. Returns `STATUS: PASS` or `STATUS: RETRY - [concise reason]`.
-- [ ] **3.4. Sanity Check**
+- [X] **3.4. Sanity Check**
   - Run each node function in isolation with mocked inputs to ensure no JSON crashes, prompt overflows, or schema errors.
 
 ---
