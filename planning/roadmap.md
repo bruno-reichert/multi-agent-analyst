@@ -60,38 +60,68 @@
 ## 📍 Phase 4: Graph Assembly & The LeMons Circuit Breaker
 *Goal: Wire nodes into a LangGraph `StateGraph`, configure conditional edges, and enforce loop ceilings.*
 
-- [ ] **4.1. Graph Wiring (`src/graph.py`)**
+- [X] **4.1. Graph Wiring (`src/graph.py`)**
   - Instantiate `StateGraph(AnalystState)`.
   - Add nodes: `strategist`, `researcher`, `grader`.
   - Set entry point to `strategist`.
-- [ ] **4.2. Conditional Router & Safety Brake**
+- [X] **4.2. Conditional Router & Safety Brake**
   - Implement routing function `should_continue(state: AnalystState) -> str`.
   - Condition: If `STATUS: PASS` OR `revision_count >= 1` -> route to `END`.
   - Else -> increment `revision_count` and route back to `strategist`.
-- [ ] **4.3. Sanity Check**
+- [X] **4.3. Sanity Check**
   - Compile graph and run an end-to-end dry run with a fixed business prompt (e.g., *"Compare Nubank and Inter customer additions Q3 2024"*).
   - Inspect trace in LangSmith to verify execution took $\le 4$ total steps.
 
 ---
 
-## 📍 Phase 5: Verification, LangSmith Telemetry & Testing
-*Goal: Validate that the system runs repeatedly without quota failure and collect portfolio-ready traces.*
+## 📍 Phase 5: Test Suite Consolidation & LangSmith Telemetry
+*Goal: Consolidate all ad-hoc test scripts into a unified Pytest test suite inside `tests/` and collect portfolio-ready LangSmith traces.*
 
-- [ ] **5.1. Automated Test Suite (`tests/test_graph_execution.py`)**
-  - Write Pytest integration tests using clean `thread_id = str(uuid7())` (Rule #6).
-  - Verify that edge-case retries terminate cleanly on step 2 without infinite loops.
-- [ ] **5.2. Telemetry & Trace Golden Set**
-  - Run 3 distinct market research scenarios across Brazilian and US fintech/retail sectors.
-  - Tag and bookmark successful traces in LangSmith for portfolio display.
+- [ ] **5.1. Test Suite Refactor (`tests/`)**
+  - Migrate and clean up loose root scripts (`test_tools.py`, `test_nodes_flow.py`, `test_graph_run.py`) into the official `tests/` package:
+    - `tests/test_tools.py`: Unit tests for AST calculator and Tavily token-diet pruning.
+    - `tests/test_nodes.py`: Unit tests for individual node contracts (Strategist, Researcher, Grader).
+    - `tests/test_graph_execution.py`: Integration test verifying the compiled graph runs end-to-end and respects the hard circuit breaker (`revision_count <= 1`).
+  - Verify full test suite passes cleanly via `uv run pytest`.
+  - Remove obsolete temporary root scripts.
+- [ ] **5.2. Telemetry & Golden Set Verification**
+  - Run 3 distinct market research test runs with unique `uuid4()` thread IDs to populate LangSmith:
+    1. Direct comparison (e.g., *"Nubank vs. Banco Inter customer additions Q3 2024"*).
+    2. Retail / E-commerce competitive analysis (e.g., *"Mercado Livre vs. Amazon Brasil logistics expansion 2024"*).
+    3. Quantitative calculation trigger (testing the AST calculator via an explicit growth rate question).
+  - Inspect LangSmith traces to confirm zero 429 errors, deterministic loop braking, and sub-2,500 token consumption per run.
+  - Export run URLs or capture trace screenshots for portfolio inclusion.
 
 ---
 
-## 📍 Phase 6: Portfolio Packaging & Documentation
-*Goal: Position the project cleanly on GitHub to impress technical hiring managers and recruiters.*
+## 📍 Phase 6: Interactive Frontend & Deployment Interface
+*Goal: Build a clean, accessible UI on top of the compiled LangGraph agent so recruiters and users can run live market research tasks.*
 
-- [ ] **6.1. Root README.md**
-  - Structure: Executive Summary $\rightarrow$ Architecture Diagram $\rightarrow$ Token Economy & Rate-Limit Strategy $\rightarrow$ Sample Output Memo $\rightarrow$ LangSmith Telemetry Screenshots $\rightarrow$ Quickstart Guide.
-  - Emphasize the business-grade problem solved: automated desk research with audited, hallucination-free financial metrics.
-- [ ] **6.2. Clean Repository Release**
-  - Verify `.gitignore` strictly protects `.env`, virtual environments, and local caches.
-  - Final push to GitHub repository `multi-agent-analyst`.
+- [ ] **6.1. Interface Architecture Selection**
+  - Build a lightweight, responsive interface (Streamlit, Gradio, or FastAPI + Tailwind HTML) with minimal deployment friction.
+  - Implement form controls:
+    - Research topic input field.
+    - Real-time execution log or step indicator (Strategist Planning $\rightarrow$ Pruned Research $\rightarrow$ Fact-Check Grading $\rightarrow$ Executive Synthesis).
+    - Rich Markdown memo renderer with source citations.
+    - Execution metrics box (Revisions taken, Snippets analyzed, Math computed).
+- [ ] **6.2. Deployment Configuration**
+  - Configure production start script in `pyproject.toml` or Procfile for deployment (e.g., Render, Streamlit Community Cloud, or Hugging Face Spaces).
+  - Ensure all environment variables are securely injected without leaking keys.
+  - Perform live cloud deployment sanity check.
+
+---
+
+## 📍 Phase 7: Portfolio Packaging & Executive Documentation
+*Goal: Polish the repository into a top-tier portfolio showcase that highlights your engineering discipline and business acumen.*
+
+- [ ] **7.1. Executive Portfolio README (`README.md`)**
+  - **The Hook:** Executive summary framing the system as an autonomous, self-auditing corporate research cell.
+  - **Architecture Diagram:** ASCII/Mermaid diagram showing the 3-node cyclic topology, circuit breaker edge, and multi-provider quota sharding (Gemini + Groq + Tavily).
+  - **Engineering Guardrails (The Geo Metro Stack):** Detailed explanation of how rate limits, context windows, and arithmetic hallucinations were solved deterministically.
+  - **Sample Output:** Side-by-side display of the input topic, gathered web evidence, and the final synthesized Executive Briefing Memo.
+  - **Observability:** Embedded LangSmith trace screenshots showing token counts, node latency, and grader decision points.
+  - **Quickstart Guide:** Exact, reproducible setup steps using `uv`.
+- [ ] **7.2. Final Repository Sanitization & Release**
+  - Verify `.gitignore` strictly protects `.env`, virtual environments, and caches.
+  - Confirm all links (GitHub, live demo, portfolio) are accurate.
+  - Tag release `v1.0.0` on GitHub.
