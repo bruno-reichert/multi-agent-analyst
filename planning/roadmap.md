@@ -77,14 +77,14 @@
 ## 📍 Phase 5: Test Suite Consolidation & LangSmith Telemetry
 *Goal: Consolidate all ad-hoc test scripts into a unified Pytest test suite inside `tests/` and collect portfolio-ready LangSmith traces.*
 
-- [ ] **5.1. Test Suite Refactor (`tests/`)**
+- [X] **5.1. Test Suite Refactor (`tests/`)**
   - Migrate and clean up loose root scripts (`test_tools.py`, `test_nodes_flow.py`, `test_graph_run.py`) into the official `tests/` package:
     - `tests/test_tools.py`: Unit tests for AST calculator and Tavily token-diet pruning.
     - `tests/test_nodes.py`: Unit tests for individual node contracts (Strategist, Researcher, Grader).
     - `tests/test_graph_execution.py`: Integration test verifying the compiled graph runs end-to-end and respects the hard circuit breaker (`revision_count <= 1`).
   - Verify full test suite passes cleanly via `uv run pytest`.
   - Remove obsolete temporary root scripts.
-- [ ] **5.2. Telemetry & Golden Set Verification**
+- [X] **5.2. Telemetry & Golden Set Verification**
   - Run 3 distinct market research test runs with unique `uuid4()` thread IDs to populate LangSmith:
     1. Direct comparison (e.g., *"Nubank vs. Banco Inter customer additions Q3 2024"*).
     2. Retail / E-commerce competitive analysis (e.g., *"Mercado Livre vs. Amazon Brasil logistics expansion 2024"*).

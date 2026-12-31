@@ -1,9 +1,10 @@
 from typing import Optional
 from pydantic import BaseModel, Field
+from langchain_core.messages import SystemMessage, HumanMessage
 from src.state import AnalystState
 from src.config import get_grader_model
 
-# Structured output for the editor
+# Structured output schema for the editor
 class GradeResult(BaseModel):
     passed: bool = Field(
         description="True if the memo is factually grounded in the snippets and answers the brief; False if hallucinated or incomplete."
@@ -23,13 +24,22 @@ def grader_node(state: AnalystState) -> dict:
     draft_memo = state.get("draft_memo", "")
     snippets = state.get("research_snippets", [])
 
-    grader_evaluator = model.with_structured_output(GradeResult)
+    # Use method="json_mode" with explicit JSON instructions to satisfy Groq's gateway validator
+    grader_evaluator = model.with_structured_output(GradeResult, method="json_mode")
 
     snippets_text = "\n".join(snippets)
 
-    prompt = f"""
-You are a meticulous Editorial Director and Fact-Checker.
-Evaluate the drafted market research memo strictly against the provided source evidence.
+    messages = [
+        SystemMessage(
+            content=(
+                "You are an Editorial Director and Fact-Checker. "
+                "You must output your evaluation strictly as a valid json object with keys: "
+                "'passed' (boolean) and 'critique' (string or null)."
+            )
+        ),
+        HumanMessage(
+            content=f"""
+Please evaluate the following drafted memo and return a json response.
 
 Topic Brief: {topic}
 
@@ -39,14 +49,17 @@ Source Evidence:
 Draft Memo:
 {draft_memo}
 
-Evaluation Criteria:
-1. Groundedness: Are all claims and figures present in or logically inferred from the Source Evidence?
-2. Relevance: Does the memo address the Topic Brief?
+Criteria:
+1. Groundedness: Are claims/numbers directly supported by Source Evidence?
+2. Relevance: Does the memo answer the Topic Brief?
 
-If the memo passes both criteria, set passed=True.
-If it contains unsupported numbers or fails the brief, set passed=False and provide a concise critique.
+If passes both, set passed=true and critique=null.
+If fails, set passed=false and provide critique. Output must be raw json.
 """
-    result: GradeResult = grader_evaluator.invoke(prompt)
+        ),
+    ]
+
+    result: GradeResult = grader_evaluator.invoke(messages)
 
     return {
         "critique": result.critique if not result.passed else None
