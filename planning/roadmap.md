@@ -97,14 +97,14 @@
 ## 📍 Phase 6: Interactive Frontend & Deployment Interface
 *Goal: Build a clean, accessible UI on top of the compiled LangGraph agent so recruiters and users can run live market research tasks.*
 
-- [ ] **6.1. Interface Architecture Selection**
+- [X] **6.1. Interface Architecture Selection**
   - Build a lightweight, responsive interface (Streamlit, Gradio, or FastAPI + Tailwind HTML) with minimal deployment friction.
   - Implement form controls:
     - Research topic input field.
     - Real-time execution log or step indicator (Strategist Planning $\rightarrow$ Pruned Research $\rightarrow$ Fact-Check Grading $\rightarrow$ Executive Synthesis).
     - Rich Markdown memo renderer with source citations.
     - Execution metrics box (Revisions taken, Snippets analyzed, Math computed).
-- [ ] **6.2. Deployment Configuration**
+- [X] **6.2. Deployment Configuration**
   - Configure production start script in `pyproject.toml` or Procfile for deployment (e.g., Render, Streamlit Community Cloud, or Hugging Face Spaces).
   - Ensure all environment variables are securely injected without leaking keys.
   - Perform live cloud deployment sanity check.
