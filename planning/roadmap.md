@@ -114,14 +114,14 @@
 ## 📍 Phase 7: Portfolio Packaging & Executive Documentation
 *Goal: Polish the repository into a top-tier portfolio showcase that highlights your engineering discipline and business acumen.*
 
-- [ ] **7.1. Executive Portfolio README (`README.md`)**
+- [X] **7.1. Executive Portfolio README (`README.md`)**
   - **The Hook:** Executive summary framing the system as an autonomous, self-auditing corporate research cell.
   - **Architecture Diagram:** ASCII/Mermaid diagram showing the 3-node cyclic topology, circuit breaker edge, and multi-provider quota sharding (Gemini + Groq + Tavily).
   - **Engineering Guardrails (The Geo Metro Stack):** Detailed explanation of how rate limits, context windows, and arithmetic hallucinations were solved deterministically.
   - **Sample Output:** Side-by-side display of the input topic, gathered web evidence, and the final synthesized Executive Briefing Memo.
   - **Observability:** Embedded LangSmith trace screenshots showing token counts, node latency, and grader decision points.
   - **Quickstart Guide:** Exact, reproducible setup steps using `uv`.
-- [ ] **7.2. Final Repository Sanitization & Release**
+- [X] **7.2. Final Repository Sanitization & Release**
   - Verify `.gitignore` strictly protects `.env`, virtual environments, and caches.
   - Confirm all links (GitHub, live demo, portfolio) are accurate.
   - Tag release `v1.0.0` on GitHub.
